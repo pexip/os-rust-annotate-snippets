@@ -1,0 +1,55 @@
+Source: rust-annotate-snippets
+Section: rust
+Build-Depends: debhelper-compat (= 13),
+ dh-sequence-cargo
+Build-Depends-Arch: cargo:native <!nocheck>,
+ rustc:native (>= 1.88.0) <!nocheck>,
+ libstd-rust-dev <!nocheck>,
+ librust-anstyle-1+std-dev (>= 1.0.13) <!nocheck>,
+ librust-anstyle-1-dev (>= 1.0.13) <!nocheck>,
+ librust-memchr-2+std-dev (>= 2.8.0) <!nocheck>,
+ librust-unicode-width-0.2+default-dev (>= 0.2.2) <!nocheck>
+Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
+Uploaders:
+ Jelmer Vernooĳ <jelmer@debian.org>
+Standards-Version: 4.7.4
+Vcs-Git: https://salsa.debian.org/rust-team/debcargo-conf.git [src/annotate-snippets]
+Vcs-Browser: https://salsa.debian.org/rust-team/debcargo-conf/tree/master/src/annotate-snippets
+Homepage: https://github.com/rust-lang/annotate-snippets-rs
+X-Cargo-Crate: annotate-snippets
+X-Cargo-Crate-Version: 0.12.18
+
+Package: librust-annotate-snippets-dev
+Architecture: any
+Multi-Arch: same
+Depends:
+ ${misc:Depends},
+ librust-anstyle-1+std-dev (>= 1.0.13),
+ librust-anstyle-1-dev (>= 1.0.13),
+ librust-memchr-2+std-dev (>= 2.8.0),
+ librust-memchr-2-dev (>= 2.8.0),
+ librust-unicode-width-0.2+default-dev (>= 0.2.2)
+Provides:
+ librust-annotate-snippets+default-dev (= ${binary:Version}),
+ librust-annotate-snippets+simd-dev (= ${binary:Version}),
+ librust-annotate-snippets+std-dev (= ${binary:Version}),
+ librust-annotate-snippets+testing-colors-dev (= ${binary:Version}),
+ librust-annotate-snippets-0-dev (= ${binary:Version}),
+ librust-annotate-snippets-0+default-dev (= ${binary:Version}),
+ librust-annotate-snippets-0+simd-dev (= ${binary:Version}),
+ librust-annotate-snippets-0+std-dev (= ${binary:Version}),
+ librust-annotate-snippets-0+testing-colors-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12+default-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12+simd-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12+std-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12+testing-colors-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12.18-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12.18+default-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12.18+simd-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12.18+std-dev (= ${binary:Version}),
+ librust-annotate-snippets-0.12.18+testing-colors-dev (= ${binary:Version})
+Breaks:
+ rustc (<< 1.88.0~)
+Description: Format diagnostic reports, highlighting snippets - Rust source code
+ Source code for Debianized Rust crate "annotate-snippets"

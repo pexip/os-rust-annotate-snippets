@@ -1,0 +1,176 @@
+Description: Drop unpackaged snapbox 1, divan, and anstream 1 dev-dependencies
+Author: Simon Quigley <tsimonq2@debian.org>
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-08-18
+---
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -160,21 +160,6 @@ default-features = false
+ [dependencies.unicode-width]
+ version = "0.2.2"
+ 
+-[dev-dependencies.anstream]
+-version = "1.0.0"
+-
+-[dev-dependencies.divan]
+-version = "0.1.16"
+-
+-[dev-dependencies.snapbox]
+-version = "1.0.0"
+-features = [
+-    "diff",
+-    "term-svg",
+-    "cmd",
+-    "examples",
+-]
+-
+ [lints.clippy]
+ allow_attributes_without_reason = "warn"
+ bool_assert_comparison = "allow"
+--- a/examples/custom_error.rs
++++ b/examples/custom_error.rs
+@@ -28,5 +28,5 @@ pub static C: u32 = 0 - 1;
+         )];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/custom_level.rs
++++ b/examples/custom_level.rs
+@@ -60,5 +60,5 @@ fn main() {
+     ];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/elide_header.rs
++++ b/examples/elide_header.rs
+@@ -17,5 +17,5 @@ def foobar(door, bar={}):
+         .element(Level::HELP.message("Replace with `None`; initialize within function"))];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/expected_type.rs
++++ b/examples/expected_type.rs
+@@ -23,5 +23,5 @@ fn main() {
+             )];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/footer.rs
++++ b/examples/footer.rs
+@@ -19,5 +19,5 @@ fn main() {
+     ];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/format.rs
++++ b/examples/format.rs
+@@ -44,5 +44,5 @@ fn main() {
+         )];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/highlight_message.rs
++++ b/examples/highlight_message.rs
+@@ -63,5 +63,5 @@ fn main() {
+     ];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/highlight_source.rs
++++ b/examples/highlight_source.rs
+@@ -27,5 +27,5 @@ fn main() {}
+     )];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/multi_suggestion.rs
++++ b/examples/multi_suggestion.rs
+@@ -71,5 +71,5 @@ fn main() {
+     ];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/multislice.rs
++++ b/examples/multislice.rs
+@@ -17,5 +17,5 @@ fn main() {
+         )];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/examples/struct_name_as_context.rs
++++ b/examples/struct_name_as_context.rs
+@@ -23,5 +23,5 @@ fn main() {
+         )];
+ 
+     let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/src/renderer/mod.rs
++++ b/src/renderer/mod.rs
+@@ -15,7 +15,7 @@
+ //!
+ //! let renderer = Renderer::styled().decor_style(DecorStyle::Unicode);
+ //! let output = renderer.render(report);
+-//! anstream::println!("{output}");
++//! println!("{output}");
+ //! ```
+ 
+ pub(crate) mod graphics;
+@@ -88,7 +88,7 @@ pub const DEFAULT_REMOVAL_STYLE: Style =
+ ///
+ /// let renderer = Renderer::styled();
+ /// let output = renderer.render(report);
+-/// anstream::println!("{output}");
++/// println!("{output}");
+ /// ```
+ #[derive(Clone, Debug)]
+ pub struct Renderer {
+--- a/examples/no_graphics.rs
++++ b/examples/no_graphics.rs
+@@ -41,5 +41,5 @@ fn main() {
+     ];
+ 
+     let renderer = Renderer::plain().no_graphics(true);
+-    anstream::println!("{}", renderer.render(report));
++    println!("{}", renderer.render(report));
+ }
+--- a/src/renderer/graphics.rs
++++ b/src/renderer/graphics.rs
+@@ -2683,7 +2683,6 @@ impl<D: fmt::Display> fmt::Display for H
+ #[cfg(test)]
+ mod test {
+     use super::OUTPUT_REPLACEMENTS;
+-    use snapbox::IntoData;
+ 
+     fn format_replacements(replacements: Vec<(char, &str)>) -> String {
+         replacements
+@@ -2702,6 +2701,6 @@ mod test {
+         expected.dedup_by_key(|r| r.0);
+         let expected = format_replacements(expected);
+         let actual = format_replacements(OUTPUT_REPLACEMENTS.to_owned());
+-        snapbox::assert_data_eq!(actual, expected.into_data().raw());
++        assert_eq!(actual, expected);
+     }
+ }
