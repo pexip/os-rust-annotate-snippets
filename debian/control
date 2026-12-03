@@ -9,8 +9,9 @@ Build-Depends-Arch: cargo:native <!nocheck>,
  librust-anstyle-1-dev (>= 1.0.13) <!nocheck>,
  librust-memchr-2+std-dev (>= 2.8.0) <!nocheck>,
  librust-unicode-width-0.2+default-dev (>= 0.2.2) <!nocheck>
-Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
-Uploaders:
+Maintainer: Pexip AS <packaging@pexip.com>
+XSBC-Pexip-Original-Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
+XSBC-Pexip-Original-Uploaders:
  Jelmer Vernooĳ <jelmer@debian.org>
 Standards-Version: 4.7.4
 Vcs-Git: https://salsa.debian.org/rust-team/debcargo-conf.git [src/annotate-snippets]
@@ -18,6 +19,7 @@ Vcs-Browser: https://salsa.debian.org/rust-team/debcargo-conf/tree/master/src/an
 Homepage: https://github.com/rust-lang/annotate-snippets-rs
 X-Cargo-Crate: annotate-snippets
 X-Cargo-Crate-Version: 0.12.18
+XS-Pexip-Upstream: http://deb.debian.org/debian/ forky
 
 Package: librust-annotate-snippets-dev
 Architecture: any

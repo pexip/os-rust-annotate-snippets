@@ -1,3 +1,9 @@
+rust-annotate-snippets (0.12.18-1+deb14u0+pexip25u1) pexip-trixie; urgency=medium
+
+  * Prepare Pexip packaging
+
+ -- Huw Jones <huw@pexip.com>  Thu, 03 Dec 2026 17:11:33 +0000
+
 rust-annotate-snippets (0.12.18-1) unstable; urgency=medium
 
   * Team upload.
